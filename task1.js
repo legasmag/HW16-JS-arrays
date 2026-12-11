@@ -1,0 +1,46 @@
+function validateData(numbers) {       
+    return !Array.isArray(numbers) || numbers.length === 0 || !numbers.every(Number.isFinite);    
+}
+
+function filterEvenNumbers(numbers) {
+    if (validateData(numbers)) {
+        return "Wrong input data!";        
+    }
+    const evenNum = numbers.filter((number) => number % 2 === 0);
+    return evenNum;
+}
+
+function mapSquareNumbers(numbers) {
+    if (validateData(numbers)) {
+        return "Wrong input data!";        
+    }
+    const squareNum = numbers.map((number) => number ** 2);
+    return squareNum;
+}
+
+function sumEvenNumbers(numbers) {
+    if (validateData(numbers)) {
+        return "Wrong input data!";        
+    }
+    const evenSum = numbers.reduce((sum, currentNumber) => {
+    if (currentNumber % 2 === 0) {
+        sum += currentNumber;
+    }
+    return sum;
+}, 0);
+    return evenSum;
+}
+
+const numbers = [12, 7, 18, 5, 10, 3, 20];
+
+const evenNumbers = filterEvenNumbers(numbers);
+console.log(`Filtered even numbers: ${evenNumbers}`);
+
+const squareNumbers = mapSquareNumbers(numbers);
+console.log(`Mapped squares of numbers: ${squareNumbers}`);
+
+const evenSum = sumEvenNumbers(numbers);
+console.log(`Sum of even numbers in array: ${evenSum}`);
+
+
+

@@ -1,9 +1,9 @@
-function validateData(numbers) {       
+function isInvalidData(numbers) {       
     return !Array.isArray(numbers) || numbers.length === 0 || !numbers.every(Number.isFinite);    
 }
 
 function filterEvenNumbers(numbers) {
-    if (validateData(numbers)) {
+    if (isInvalidData(numbers)) {
         return "Wrong input data!";        
     }
     const evenNum = numbers.filter((number) => number % 2 === 0);
@@ -11,7 +11,7 @@ function filterEvenNumbers(numbers) {
 }
 
 function mapSquareNumbers(numbers) {
-    if (validateData(numbers)) {
+    if (isInvalidData(numbers)) {
         return "Wrong input data!";        
     }
     const squareNum = numbers.map((number) => number ** 2);
@@ -19,7 +19,7 @@ function mapSquareNumbers(numbers) {
 }
 
 function sumEvenNumbers(numbers) {
-    if (validateData(numbers)) {
+    if (isInvalidData(numbers)) {
         return "Wrong input data!";        
     }
     const evenSum = numbers.reduce((sum, currentNumber) => {

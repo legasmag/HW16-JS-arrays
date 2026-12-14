@@ -33,11 +33,13 @@ function sumEvenNumbers(numbers) {
 
 const numbers = [12, 7, 18, 5, 10, 3, 20];
 
+console.log(`Initial array: ${numbers}`);
+
 const evenNumbers = filterEvenNumbers(numbers);
 console.log(`Filtered even numbers: ${evenNumbers}`);
 
-const squareNumbers = mapSquareNumbers(numbers);
-console.log(`Mapped squares of numbers: ${squareNumbers}`);
+const squareNumbers = mapSquareNumbers(evenNumbers);
+console.log(`Mapped squares of even numbers: ${squareNumbers}`);
 
 const evenSum = sumEvenNumbers(numbers);
 console.log(`Sum of even numbers in array: ${evenSum}`);
